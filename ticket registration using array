@@ -1,0 +1,46 @@
+#include<iostream>
+using namespace std;
+
+class Queue{
+public:
+    int maxi=10;
+    int arr[10];
+    int fronti;
+    int rear;
+public:
+    Queue(){
+    fronti=-1;
+    rear=-1;
+
+    }
+void enqueue(int value){
+if(rear==maxi-1) cout<<"Queue is full";
+if(fronti==-1) fronti=0;
+arr[++rear]=value;
+cout<<"Added sucessfully"<<endl;
+}
+void dequei(){
+if(fronti==-1 || rear==-1){
+    cout<<"Queue is Empty";
+}
+fronti++;
+cout<<"Deleted sucessfully!"<<endl;
+}
+void display(){
+if(fronti==-1 || rear==-1){
+    cout<<"Queue is Empty";
+}
+for(int i=fronti;i<=rear;i++){
+    cout<<arr[i]<<endl;
+}
+}
+};
+int main(){
+    Queue q;
+q.enqueue(40);
+q.enqueue(50);
+q.enqueue(10);
+q.enqueue(20);
+q.dequei();
+q.display();
+}
