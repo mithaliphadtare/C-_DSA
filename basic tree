@@ -1,0 +1,27 @@
+#include<iostream>
+using namespace std;
+class Node{
+    public:
+    int data;
+    Node* left;
+    Node* right;
+    int height;
+    //constructor
+    Node(int value){
+        data=value;
+        left=nullptr;
+        right=nullptr;
+        height=1;
+    }
+};
+int main(){
+Node* newnode=new Node(100);
+Node* node2=new Node(50);
+Node* node3=new Node(200);
+newnode->left=node2;
+newnode->right=node3;
+cout<< "Root node: "<< newnode->data<<endl;
+cout<< "Root node left: "<< newnode->left->data<<endl;
+cout<< "Root node right: "<< newnode->right->data<<endl;
+return 0;
+}
